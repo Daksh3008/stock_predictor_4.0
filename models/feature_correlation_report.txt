@@ -1,0 +1,21 @@
+Feature correlations with Close (descending):
+Close            1.000000
+Low              0.999860
+High             0.999857
+Open             0.999669
+ind_ma10         0.998789
+ind_ema20        0.998205
+ind_bb_h         0.996529
+ind_bb_l         0.996132
+ind_ma50         0.993907
+ind_ma200        0.971734
+usd_inr          0.808721
+Volume           0.338465
+ind_macd_sig     0.104234
+ind_macd         0.098638
+news_compound    0.070204
+brent_close      0.005727
+log_return      -0.014118
+pct_change      -0.015571
+ind_mom_10      -0.045196
+ind_rsi_14      -0.068625

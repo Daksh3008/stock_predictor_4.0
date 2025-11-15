@@ -1,0 +1,26 @@
+# config/config_backtest.yaml
+backtest:
+  cutoff_date: "2025-09-30"
+  start_date:  "2025-10-01"
+  seq_len: 60
+  pred_horizon: 1
+  models:
+    enable:
+      LSTM: false
+      LightGBM: true
+      HMM: true
+      GARCH: true
+    lightgbm:
+      num_leaves: 31
+      learning_rate: 0.05
+      n_estimators: 200
+      subsample: 0.9
+      colsample_bytree: 0.9
+  stacking:
+    method_priority: "method2"  # "method2" = lag stacking first, "method1" = OOF stacking first
+    method2:
+      lags: [1,2,3]
+    method1:
+      n_splits: 5
+output:
+  backtest_excel: "data/backtest/backtest_data.xlsx"

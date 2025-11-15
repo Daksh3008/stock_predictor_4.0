@@ -160,3 +160,22 @@ def load_scaler(path: str):
     scaler = joblib.load(path)
     print(f"📥 Loaded scaler from {path}")
     return scaler
+
+def save_backtest_excel(path: str, sheets: dict):
+    """
+    Save multiple pandas DataFrames to a single Excel file with separate sheets.
+
+    Args:
+        path: output file path (e.g. data/backtest/backtest_data.xlsx)
+        sheets: dict mapping sheet_name -> pandas.DataFrame
+    """
+    ensure_dir(os.path.dirname(path) or ".")
+    # use openpyxl engine (ensure openpyxl is installed)
+    with pd.ExcelWriter(path, engine="openpyxl", mode="w") as writer:
+        for name, df in sheets.items():
+            if df is None:
+                continue
+            # make sure sheet name length is within Excel limits and valid
+            sheet_name = str(name)[:31]
+            df.to_excel(writer, sheet_name=sheet_name, index=False)
+    print(f"✅ Saved backtest Excel -> {path}")

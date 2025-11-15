@@ -41,3 +41,9 @@ rapidfuzz==3.6.1
 
 # ==== Progress bar (optional but useful) ====
 tqdm==4.66.2
+
+lighgbm>=3.3.2
+hmmlearn>=0.2.8
+arch>=5.1.0
+openpyxl>=3.0.10
+pyyaml>=6.0
